@@ -28,7 +28,7 @@ const all=()=>DATA.flatMap((s,si)=>s.tests.flatMap((t,ti)=>t.questions.map((q,qi
 const QUESTIONS=all(),fmt=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
 $('#qcount').textContent=QUESTIONS.length+' заданий';
 function persist(){localStorage.setItem(KEY,JSON.stringify(saved))}
-function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/[.,;:!?]/g,' ').replace(/\s+/g,' ').trim()}
+function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/[—–-]/g,' ').replace(/[.,;:!?]/g,' ').replace(/\s+/g,' ').trim()}
 function stats(){let rows=Object.values(saved),attempts=rows.reduce((a,x)=>a+(x.attempts||0),0),good=rows.reduce((a,x)=>a+(x.good||0),0),bad=rows.reduce((a,x)=>a+(x.bad||0),0),seen=rows.filter(x=>x.attempts).length;return {attempts,good,bad,seen,pct:Math.round(seen/Math.max(1,QUESTIONS.length)*100)}}
 function record(q,ok){let s=saved[q.id]||{attempts:0,good:0,bad:0};s.attempts++;s[ok?'good':'bad']++;s.last=ok?'good':'bad';saved[q.id]=s;persist()}
 function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
